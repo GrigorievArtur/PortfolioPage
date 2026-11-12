@@ -1,0 +1,1008 @@
+/* =========================================================
+   Portfolio · Dark
+   Figma source: frame 960 × 2208, content column 680, gutter 140.
+   Everything below is expressed against --s so the whole page can be
+   rendered at 130% while staying responsive (no `zoom`, no transform
+   scaling of text — type stays crisp at any scale).
+   ========================================================= */
+
+:root {
+  /* ---- global scale: 1.3 = "130%" ---- */
+  --s: 1.3;
+
+  /* ---- derived page frame ---- */
+  --page-max: calc(960px * var(--s));
+  --gutter: calc(140px * var(--s));
+  --column: calc(680px * var(--s));
+
+  /* ---- spacing rhythm (single source of truth) ---- */
+  --sp-1: calc(4px * var(--s));
+  --sp-2: calc(8px * var(--s));
+  --sp-3: calc(12px * var(--s));
+  --sp-4: calc(16px * var(--s));
+  --sp-5: calc(24px * var(--s));
+  --sp-6: calc(32px * var(--s));
+  --sp-7: calc(40px * var(--s));
+  --sp-8: calc(56px * var(--s));
+
+  /* ---- surfaces ---- */
+  --bg: #0b0d0e;
+  --card: #151918;
+  --card-hover: #182020;
+  --card-border: #2a302d;
+
+  /* ---- text ---- */
+  --text: #f1f3f1;
+  --text-dim: #a0a8a4;
+  --text-body: #cad0cc;
+  --text-role: #a9b8ae;
+  --text-meta: #bdd5c7;
+  --text-nav: #e0e8e2;
+  --text-dark: #1b241d;
+
+  /* ---- paper / accent ---- */
+  --paper: #eceee7;
+  --accent: #bdd5c7;
+
+  /* ---- radii ---- */
+  --radius-sm: calc(3px * var(--s));
+  --radius-md: calc(6px * var(--s));
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --ease: 0.18s ease;
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;            /* gears may bleed past the frame */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: calc(16px * var(--s));
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Quiet diamond lattice · 48px repeat — one fixed layer that covers the
+   whole page (never repaints while scrolling), instead of a tall element. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --lattice-line: rgba(189, 213, 199, 0.075);
+  --lattice-cell: calc(96px * var(--s));
+  --lattice-half: calc(48px * var(--s));
+  background-image:
+    linear-gradient(45deg,
+      transparent calc(50% - 0.7px),
+      var(--lattice-line) calc(50% - 0.7px),
+      var(--lattice-line) calc(50% + 0.7px),
+      transparent calc(50% + 0.7px)),
+    linear-gradient(-45deg,
+      transparent calc(50% - 0.7px),
+      var(--lattice-line) calc(50% - 0.7px),
+      var(--lattice-line) calc(50% + 0.7px),
+      transparent calc(50% + 0.7px));
+  background-size: var(--lattice-cell) var(--lattice-cell),
+                   var(--lattice-cell) var(--lattice-cell);
+  background-position: 0 0, var(--lattice-half) 0;
+  background-repeat: repeat;
+}
+
+h1, h2, p, ul, figure { margin: 0; }
+
+/* `hidden` must win over class-based display rules (See More, pagination dots) */
+[hidden] { display: none !important; }
+
+/* keeps a heading for screen readers without taking any visual space */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+ul { list-style: none; padding: 0; }
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- page shell ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--sp-8);
+}
+
+/* ---------- background gears ---------- */
+.gear {
+  position: absolute;
+  z-index: -1;
+  color: #9fb3a6;
+  pointer-events: none;
+}
+
+.gear--upper-left {
+  left: calc(-176px * var(--s));
+  top: calc(150px * var(--s));
+  width: calc(320px * var(--s));
+  height: calc(320px * var(--s));
+  opacity: 0.09;
+}
+
+.gear--right-edge {
+  left: calc(827px * var(--s));
+  top: calc(430px * var(--s));
+  width: calc(264px * var(--s));
+  height: calc(264px * var(--s));
+  opacity: 0.08;
+}
+
+.gear--lower-left {
+  left: calc(-86px * var(--s));
+  top: calc(798px * var(--s));
+  width: calc(200px * var(--s));
+  height: calc(200px * var(--s));
+  opacity: 0.07;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gear { animation: gear-spin 120s linear infinite; }
+  .gear--right-edge { animation-direction: reverse; animation-duration: 90s; }
+}
+
+@keyframes gear-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(28px * var(--s));
+  height: calc(48px * var(--s));
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(40px * var(--s));
+  color: var(--text-nav);
+  font-size: calc(14px * var(--s));
+  font-weight: 500;
+  line-height: 20px;
+  transition: color var(--ease);
+}
+
+/* active section — colour only, no underline. A class (not an inline
+   style) so :hover keeps working. */
+.nav-link:hover,
+.nav-link:focus-visible { color: var(--accent); }
+
+.nav-link.is-active { color: var(--accent); }
+
+/* ---------- profile header (flow layout → consistent spacing) ---------- */
+.profile {
+  padding-top: var(--sp-4);
+}
+
+.profile__id {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.profile__photo {
+  width: calc(80px * var(--s));
+  height: calc(80px * var(--s));
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.profile__name {
+  font-size: calc(27px * var(--s));
+  font-weight: 600;
+  line-height: 1.33;
+  color: var(--text);
+}
+
+.profile__role {
+  margin-top: calc(2px * var(--s));
+  font-size: calc(16px * var(--s));
+  color: var(--text-role);
+}
+
+.profile__bio {
+  margin-top: var(--sp-5);
+  max-width: calc(679px * var(--s));
+  font-size: calc(15px * var(--s));
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+/* contacts */
+.contacts {
+  margin-top: var(--sp-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14px * var(--s));
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: calc(42px * var(--s));
+  padding: 0 calc(12px * var(--s)) 0 calc(13px * var(--s));
+  border: 1px solid #7d867f;
+  border-radius: var(--radius-sm);
+  background: #141916;
+  color: #e9ece6;
+  font-size: calc(13px * var(--s));
+  font-weight: 500;
+  transition: background-color var(--ease), border-color var(--ease),
+    transform var(--ease);
+}
+
+.contact--primary {
+  border-color: transparent;
+  background: var(--paper);
+  color: var(--text-dark);
+}
+
+.contact__icon,
+.contact__ext { flex: none; }
+
+.contact__icon {
+  width: calc(17px * var(--s));
+  height: calc(17px * var(--s));
+}
+
+.contact__ext {
+  width: calc(12px * var(--s));
+  height: calc(12px * var(--s));
+  margin-left: auto;
+}
+
+.contact:hover {
+  border-color: var(--accent);
+  background: #1b241f;
+}
+
+.contact--primary:hover {
+  border-color: transparent;
+  background: #fff;
+}
+
+.contact:active { transform: translateY(1px); }
+
+/* ---------- section scaffolding (one rhythm for every section) ---------- */
+.section {
+  position: relative;
+  padding-top: var(--sp-7);
+  scroll-margin-top: var(--sp-5);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.section__title {
+  font-size: calc(21px * var(--s));
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.section__note,
+.section__more {
+  font-size: calc(13px * var(--s));
+  color: var(--text-dim);
+}
+
+.section__more {
+  transition: color var(--ease);
+  white-space: nowrap;
+}
+
+.section__more:hover,
+.section__more:focus-visible { color: var(--accent); }
+
+/* =========================================================
+   Pinned projects — floppy disks
+   The disk internals are authored in a 300 × 300 space and scaled as one
+   unit via `zoom`, so the artwork stays pixel-true at any --s.
+   ========================================================= */
+.projects__rack {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--sp-5);
+  /* centring the rack centres the disks, and keeps the (hidden) dots
+     aligned to the same track if they are ever re-enabled */
+  margin-inline: auto;
+}
+
+.disks {
+  display: flex;
+  gap: calc(60px * var(--s));
+}
+
+.disk {
+  position: relative;
+  flex: none;
+  zoom: var(--s);
+  width: 300px;
+  height: 300px;
+  transition: transform 0.22s ease;
+}
+
+.disk__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 6px;
+}
+
+/* the whole card lifts, so the sticker travels with the disk */
+.disk:hover,
+.disk:focus-within { transform: translateY(-3px); }
+
+/* floppy shell */
+.disk__shell {
+  position: absolute;
+  inset: 3.5px;
+  z-index: 0;
+}
+
+.disk__body {
+  position: absolute;
+  inset: 0;
+  background: #151c18;
+  border: 1px solid #607768;
+  border-radius: 4px;
+  clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 0 100%);
+}
+
+.disk__shutter {
+  position: absolute;
+  left: 27.5%;
+  top: 0.83%;
+  width: 45.67%;
+  height: 29.34%;
+  background: #aab8ac;
+  border: 1px solid #607768;
+  box-shadow: inset 0 3px 0 -1.8px #c0cabf, inset 0 -3px 0 -1.8px #8b9d90;
+}
+
+.disk__shutter::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  top: 13%;
+  width: 11.6%;
+  height: 65%;
+  background: #151c18;
+  border: 1px solid #607768;
+}
+
+.disk__plastic {
+  position: absolute;
+  inset: 9.5% 11%;
+  background:
+    linear-gradient(#35473c, #35473c) 24% 0 / 1px 88% no-repeat,
+    linear-gradient(#35473c, #35473c) 76% 0 / 1px 88% no-repeat,
+    linear-gradient(#2e3d33, #2e3d33) 0 8% / 1px 84% no-repeat,
+    linear-gradient(#2e3d33, #2e3d33) 100% 10% / 1px 82% no-repeat,
+    linear-gradient(#2e3d33, #2e3d33) 7% 99.6% / 86% 1px no-repeat;
+}
+
+/* badge + external indicator */
+.disk__badge {
+  position: absolute;
+  left: 16px;
+  top: 26px;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: #213c2b;
+  color: #d6e5db;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.disk__ext {
+  position: absolute;
+  left: 260px;
+  top: 26px;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.22s ease;
+}
+
+.disk__link:hover .disk__ext,
+.disk__link:focus-visible .disk__ext { transform: translate(2px, -2px); }
+
+/* ---- screenshot ticket ----
+   Sits above the receipt sticker, as in the design. */
+.ticket {
+  position: absolute;
+  z-index: 2;
+  width: 156px;
+  height: 102px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  transition: filter 0.2s ease;
+}
+
+.ticket:hover,
+.ticket:focus-visible { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
+
+.ticket--coffee {
+  left: 154.51px;
+  top: 22px;
+  transform: rotate(2.91deg);
+}
+
+.ticket--minamail {
+  left: 148.17px;
+  top: 68.03px;
+  transform: rotate(11.89deg);
+}
+
+.ticket__paper {
+  position: absolute;
+  inset: 0;
+  background: #e0e9e1;
+  border: 1px solid #83998a;
+  border-radius: 2px;
+  clip-path: polygon(
+    6.5px 0, calc(100% - 6.5px) 0, 100% 6.5px,
+    100% 41%, 97.6% 44%, 96% 48%, 97.6% 52%, 100% 55%,
+    100% calc(100% - 6.5px), calc(100% - 6.5px) 100%,
+    6.5px 100%, 0 calc(100% - 6.5px),
+    0 55%, 2.4% 52%, 4% 48%, 2.4% 44%, 0 41%,
+    0 6.5px
+  );
+}
+
+.ticket__shot {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  width: 127px;
+  height: 87px;
+  border: 0.5px solid #96aa9c;
+  overflow: hidden;
+}
+
+/* the crop overflows its window; it must never swallow pointer events */
+.ticket__shot img {
+  pointer-events: none;
+  position: absolute;
+  height: 1238.89%;
+  width: 228.91%;
+  left: -9.77%;
+  top: -282.64%;
+  max-width: none;
+}
+
+.ticket--coffee .ticket__shot img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.ticket--minamail .ticket__shot img {
+  width: 258.15%;
+  left: -136.56%;
+}
+
+.ticket__perforation {
+  position: absolute;
+  left: 141px;
+  top: 7px;
+  width: 1px;
+  height: 88px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #83998a 0 1.96px,
+    transparent 1.96px 3.91px
+  );
+}
+
+/* ---- receipt label ---- */
+.label {
+  position: absolute;
+  z-index: 1;
+  left: 25px;
+  top: 108px;
+  width: 250px;
+  height: 166px;
+}
+
+/* straight body + a repeating sawtooth edge (cheaper than a 40-point
+   clip-path polygon and easier to keep in sync with the design) */
+.label__paper {
+  position: absolute;
+  inset: 0 0 6px 0;
+  background: #d0ded3;
+}
+
+.label__paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 6px;
+  background: #d0ded3;
+  -webkit-mask-image: repeating-conic-gradient(
+    from 135deg at 50% 0,
+    #000 0 25%,
+    #0000 0 50%
+  );
+  mask-image: repeating-conic-gradient(
+    from 135deg at 50% 0,
+    #000 0 25%,
+    #0000 0 50%
+  );
+  -webkit-mask-size: 10px 100%;
+  mask-size: 10px 100%;
+}
+
+.label__eyebrow,
+.label__name,
+.label__stack,
+.label__desc,
+.label__index { position: absolute; display: block; }
+
+.label__eyebrow {
+  left: 16px;
+  top: 8px;
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+  color: #24372a;
+}
+
+.label__name {
+  left: 16px;
+  top: 25px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #132219;
+}
+
+.label__stack {
+  left: 16px;
+  top: 55px;
+  display: flex;
+  gap: 24px;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 14px;
+  color: #334d3c;
+}
+
+.label__desc {
+  left: 16px;
+  top: 80px;
+  width: 218px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #2b4032;
+}
+
+.label__divider {
+  position: absolute;
+  left: 16px;
+  top: 121px;
+  width: 218px;
+  height: 1px;
+  background: #607b68;
+}
+
+.label__barcode {
+  position: absolute;
+  left: 16px;
+  top: 130px;
+  width: 143px;
+  height: 18px;
+}
+
+.label__index {
+  left: 211px;
+  top: 132px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  color: #24372a;
+}
+
+/* pagination dots — centred on the disk row, not on the wider column */
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.dots__dot {
+  width: calc(8px * var(--s));
+  height: calc(8px * var(--s));
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.25;
+}
+
+.dots__dot--active { opacity: 1; }
+
+/* =========================================================
+   Skills
+   ========================================================= */
+/* one row of logo-only boxes */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12px * var(--s));
+}
+
+.skill {
+  position: relative;
+  flex: 1 1 0;
+  min-width: calc(56px * var(--s));
+  height: calc(44px * var(--s));
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  transition: border-color var(--ease), background-color var(--ease),
+    transform var(--ease);
+}
+
+.skill:hover {
+  border-color: #3c4a41;
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.skill__logo {
+  width: calc(24px * var(--s));
+  height: calc(24px * var(--s));
+  flex: none;
+}
+
+/* name sits under the tile, out of flow so the row never shifts */
+.skill__name {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 50%;
+  transform: translate(-50%, -5px);
+  font-size: calc(12px * var(--s));
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-dim);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ease), transform var(--ease), color var(--ease);
+}
+
+/* only where hovering is real — on touch it would sit over the next row */
+@media (hover: hover) {
+  .skill:hover .skill__name,
+  .skill:focus-within .skill__name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    color: var(--accent);
+  }
+}
+
+/* =========================================================
+   Work experience / Education
+   ========================================================= */
+.entry {
+  position: relative;
+  margin-top: var(--sp-4);
+  padding-left: calc(56px * var(--s)); /* icon column 40 + 16 gap */
+}
+
+.entry__icon {
+  position: absolute;
+  left: 0;
+  top: calc(2px * var(--s));
+  width: calc(40px * var(--s));
+  height: calc(40px * var(--s));
+}
+
+.entry__meta {
+  font-size: calc(12px * var(--s));
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-meta);
+}
+
+.entry__title {
+  margin-top: calc(4px * var(--s));
+  font-size: calc(15px * var(--s));
+  font-weight: 500;
+  line-height: 1.47;
+  color: var(--text);
+}
+
+.entry__desc {
+  margin-top: calc(1px * var(--s));
+  font-size: calc(13px * var(--s));
+  line-height: 1.54;
+  color: var(--text-dim);
+}
+
+
+
+/* =========================================================
+   Sticker viewer — the sticker is enlarged, not the bare screenshot
+   ========================================================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(6, 9, 7, 0.86);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.lightbox__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-out;
+}
+
+/* the enlarged sticker keeps its paper, notch and perforation */
+.lightbox .ticket {
+  position: relative;
+  left: auto;
+  top: auto;
+  cursor: default;
+  transform: scale(var(--lb-scale, 3));
+  transform-origin: center;
+  filter: drop-shadow(0 26px 60px rgba(0, 0, 0, 0.6));
+  animation: sticker-in 0.36s cubic-bezier(0.2, 0.85, 0.3, 1) both;
+}
+
+.lightbox .ticket:hover,
+.lightbox .ticket:focus-visible { filter: drop-shadow(0 26px 60px rgba(0, 0, 0, 0.6)); }
+
+.lightbox.is-closing .ticket {
+  animation: sticker-out 0.2s ease forwards;
+}
+
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+    transform: scale(calc(var(--lb-scale, 3) * 0.5));
+  }
+  to {
+    opacity: 1;
+    transform: scale(var(--lb-scale, 3));
+  }
+}
+
+@keyframes sticker-out {
+  to {
+    opacity: 0;
+    transform: scale(calc(var(--lb-scale, 3) * 0.7));
+  }
+}
+
+/* pinned to the enlarged sticker's top-right corner: the sticker is
+   156 × 102 scaled by --lb-scale and centred, so its corner is derivable */
+.lightbox__close {
+  position: absolute;
+  top: calc(50% - 51px * var(--lb-scale, 3));
+  left: calc(50% + 78px * var(--lb-scale, 3));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: calc(44px * var(--s));
+  height: calc(44px * var(--s));
+  padding: 0;
+  border: 1px solid #4a5a4f;
+  border-radius: 50%;
+  background: rgba(20, 25, 22, 0.92);
+  color: var(--text);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: close-in 0.28s ease 0.12s both;
+  transition: background-color var(--ease), border-color var(--ease),
+    transform var(--ease);
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  border-color: var(--accent);
+  background: #1b241f;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.lightbox.is-closing .lightbox__close {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+@keyframes close-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scroll lock: reserve the exact scrollbar width so nothing shifts sideways
+   when the bar disappears (the value comes from JS at lock time). */
+html.is-locked {
+  overflow: hidden;
+  padding-right: var(--sbw, 0px);
+}
+
+/* =========================================================
+   Responsive — step the scale down so the frame always fits
+   ========================================================= */
+@media (max-width: 1340px) {
+  :root { --s: 1.15; }
+}
+
+@media (max-width: 1100px) {
+  :root { --s: 1; }
+}
+
+@media (max-width: 960px) {
+  :root { --s: 1; --gutter: 40px; }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
+
+  .navbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    height: auto;
+    padding: var(--sp-3) 0;
+  }
+
+  .nav-link { height: calc(32px * var(--s)); }
+
+  .profile__id {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+
+  .profile__name {
+    font-size: calc(24px * var(--s));
+    line-height: 1.33;
+  }
+
+  .contact { flex: 1 1 132px; }
+
+  /* stacked disks — dots stay centred under them */
+  .projects__rack { width: 100%; }
+
+  .disks {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-7);
+  }
+
+  .skills { gap: var(--sp-2); }
+
+  /* 9 logos → three even rows of three on phones */
+  .skill { flex: 1 1 calc(33.333% - var(--sp-2)); }
+
+  /* keep the decorative gear clear of the body copy on small screens */
+  .gear--upper-left { left: -260px; top: calc(-40px * var(--s)); }
+  .gear--lower-left { display: none; }
+  .gear--right-edge { left: auto; right: -180px; top: calc(520px * var(--s)); }
+}
+
+@media (max-width: 420px) {
+  .label__desc { font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+  /* a 300px disk must still fit edge to edge */
+  :root { --gutter: 10px; }
+}
+
+/* ---------- opt-in reveal (classes added by JS only) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- focus visibility ---------- */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.disk__link:focus-visible { outline-offset: 6px; }
