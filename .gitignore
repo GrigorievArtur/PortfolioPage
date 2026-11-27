@@ -1,0 +1,15 @@
+.DS_Store
+node_modules
+dist
+playwright-report
+test-results
+/README.md
+/last.jsonl
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
