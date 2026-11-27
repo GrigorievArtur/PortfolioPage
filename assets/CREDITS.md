@@ -37,3 +37,11 @@ The backend screenshots are excerpts of the published Java source:
 - Spring Boot Redis Demo: [PostService.java](https://github.com/GrigorievArtur/Springboot-Redis-DEMO/blob/0942f5299df5dabadaaa0598ea8d3fe444211888/src/main/java/com/example/minitwitter/services/PostService.java#L37-L61)
 - Ecommerce Demo: [ProductAPI.java](https://github.com/GrigorievArtur/Ecommerce-demo/blob/3bcf1d2b53f95fb77236cf7f60ebdca44a1db02d/src/main/java/com/example/ecommercedemo/api/products/ProductAPI.java#L14-L25)
 - Auth Demo: [AuthAPI.java](https://github.com/GrigorievArtur/Auth-demo/blob/5d9b1f9eab91a897f1738c97fb556012bbee835f/src/main/java/com/example/authdemo/api/AuthAPI.java#L11-L27)
+
+The game previews are from the authors’ public itch.io pages. See the original pages for contributor credits:
+
+- [After A.](https://drwine.itch.io/after-a)
+- [Run Vasea Run](https://drwine.itch.io/run-vasea-run)
+- [Survive Tetris](https://drwine.itch.io/survive-tetris)
+
+The Sime Pipeline preview is an original illustration with fictional sample data, not a capture of the production application.

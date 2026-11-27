@@ -1,11 +1,13 @@
-import Icon from "./Icon";
-
-function Skill({ icon, children }) {
+function SkillGroup({ title, skills }) {
   return (
-    <li className="skill">
-      <Icon className="skillLogo" name={icon} />
-      <span>{children}</span>
-    </li>
+    <div>
+      <h3>{title}</h3>
+      <ul className="skillList" role="list">
+        {skills.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -19,17 +21,35 @@ export default function Skills() {
       <h2 className="sectionTitle" id="skillsTitle">
         Skills
       </h2>
-      <ul className="skills" role="list">
-        <Skill icon="spring">Spring Boot</Skill>
-        <Skill icon="react">React</Skill>
-        <Skill icon="node">Node.js</Skill>
-        <Skill icon="dotnet">.NET</Skill>
-        <Skill icon="postgres">PostgreSQL</Skill>
-        <Skill icon="mongo">MongoDB</Skill>
-        <Skill icon="supabase">Supabase</Skill>
-        <Skill icon="prisma">Prisma</Skill>
-        <Skill icon="aws">AWS</Skill>
-      </ul>
+      <div className="skills">
+        <SkillGroup
+          title="AI and automation"
+          skills={["Python", "Model training", "MCP", "AI agents", "ComfyUI"]}
+        />
+        <SkillGroup
+          title="Software and databases"
+          skills={[
+            "Java",
+            "Spring Boot",
+            "C#",
+            ".NET",
+            "React",
+            "MySQL",
+            "PostgreSQL",
+            "MongoDB",
+          ]}
+        />
+        <SkillGroup
+          title="Games and art"
+          skills={[
+            "Game development",
+            "Game design",
+            "Godot",
+            "GDevelop",
+            "Digital art tools",
+          ]}
+        />
+      </div>
     </section>
   );
 }

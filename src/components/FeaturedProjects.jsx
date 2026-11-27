@@ -1,5 +1,5 @@
 import coffeeScreenshot from "../../assets/projects/coffee.webp";
-import redisScreenshot from "../../assets/projects/redis.webp";
+import simePreview from "../../assets/projects/sime.svg";
 import Icon from "./Icon";
 import ProjectCard from "./ProjectCard";
 
@@ -10,7 +10,6 @@ export default function FeaturedProjects() {
       id="projects"
       aria-labelledby="projectsTitle"
     >
-      <p className="projectEyebrow">PROJECT INDEX / 01 AND 02</p>
       <h2 className="sectionTitle" id="projectsTitle">
         Featured projects
       </h2>
@@ -19,8 +18,6 @@ export default function FeaturedProjects() {
         <ProjectCard
           id="coffee"
           title="Good Days Coffee"
-          label="01 / FRONTEND"
-          featured
           image={coffeeScreenshot}
           alt="Good Days Coffee homepage with the Better coffee. Better days. headline beside a brewing photo"
           caption="React app homepage"
@@ -46,34 +43,16 @@ export default function FeaturedProjects() {
         </ProjectCard>
 
         <ProjectCard
-          id="redis"
-          title="Spring Boot Redis Demo"
-          label="02 / BACKEND"
-          featured
+          id="sime"
+          title="Sime Pipeline"
           blue
-          image={redisScreenshot}
-          alt="PostService.java source showing cached post reads and cache eviction on updates and deletes"
-          caption="Source excerpt: PostService.java"
-          description="A REST API for short posts with paginated, sortable listings. H2 stores the posts, while Redis caches individual reads and evicts cached entries when a post changes."
-          technologies={["Java", "Spring Boot", "Redis", "H2"]}
-        >
-          <a
-            className="projectLink"
-            href="https://github.com/GrigorievArtur/Springboot-Redis-DEMO"
-            aria-label="Spring Boot Redis Demo on GitHub"
-          >
-            GitHub
-            <Icon className="linkIcon" name="external" />
-          </a>
-          <a
-            className="projectLink"
-            href="https://github.com/GrigorievArtur/Springboot-Redis-DEMO#run"
-            aria-label="Spring Boot Redis Demo setup guide"
-          >
-            Setup guide
-            <Icon className="linkIcon" name="external" />
-          </a>
-        </ProjectCard>
+          articleHref="sime.html"
+          image={simePreview}
+          alt="Illustration of a scanned attendance sheet next to a table of extracted marks and their source crop"
+          caption="Illustration with fictional sample data"
+          description="A closed source tool I built at my previous job to turn scanned school tables into structured data. I labeled cell images by hand and trained a model to read the marks, then built a review step to catch mistakes before export."
+          technologies={["Python", "Image classification", "PDF processing"]}
+        />
       </div>
 
       <div className="projectIndexLink">

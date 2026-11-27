@@ -10,9 +10,16 @@ export default function Background() {
           Work Experience
         </h2>
         <div className="entry">
-          <p className="entryDate">2025 to present</p>
-          <p className="entryTitle">Public kindergarten</p>
-          <p className="entryDescription">Automating IT processes.</p>
+          <p className="entryDate">Started in 2025</p>
+          <p className="entryTitle">
+            SIME and electronic gradebook administrator
+          </p>
+          <p className="entryDescription">
+            Managed and maintained the education management system and
+            electronic gradebook at the kindergarten in Dubăsarii Vechi. I also
+            built Sime Pipeline to reduce manual transcription from scanned
+            forms.
+          </p>
         </div>
       </section>
       <section
@@ -27,6 +34,30 @@ export default function Background() {
           <p className="entryDate">2023 to present</p>
           <p className="entryTitle">
             College of the Technical University of Moldova
+          </p>
+          <p className="entryDescription">
+            Programming and Testing of Information Systems
+          </p>
+        </div>
+        <div className="entry">
+          <h3 className="entryHeading">Certiport certifications</h3>
+          <ul className="entryDescription entryList">
+            <li>IT Specialist: Device Configuration and Management</li>
+            <li>Java Programming</li>
+            <li>Databases</li>
+          </ul>
+        </div>
+        <div className="entry">
+          <h3 className="entryHeading">Robotics</h3>
+          <p className="entryDescription">
+            Robotics club member. My team placed fourth nationally at the 2026
+            FIRST Tech Challenge.
+          </p>
+        </div>
+        <div className="entry">
+          <h3 className="entryHeading">Languages</h3>
+          <p className="entryDescription">
+            Romanian is my native language. I have advanced English and Russian.
           </p>
         </div>
       </section>

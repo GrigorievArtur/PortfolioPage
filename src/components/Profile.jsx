@@ -18,12 +18,14 @@ export default function Profile() {
         </figure>
         <div>
           <h1 className="profileName">Artur Grigoriev</h1>
-          <p className="profileRole">Full Stack Developer</p>
+          <p className="profileRole">Software Development and AI Automation</p>
         </div>
       </div>
       <p className="profileBio">
-        I’m a web developer based in Moldova. I build full stack applications
-        with React, Spring Boot and other tools.
+        I’m a programming and software testing student in Chișinău, Moldova. I
+        build Python automation tools and web apps with React and Spring Boot. I
+        also make games in Godot, design gameplay, and use digital art tools to
+        prototype visuals.
       </p>
       <div className="contacts">
         <a

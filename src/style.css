@@ -310,34 +310,39 @@ button {
   margin-bottom: 22px;
 }
 .skills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px 28px;
 }
-.skill {
-  display: flex;
-  font-size: 14px;
-  align-items: center;
-  gap: 9px;
+.skills h3 {
+  margin: 0 0 9px;
+  font-family: "Special Elite", monospace;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
 }
-.skillLogo {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  filter: grayscale(1) brightness(0.4);
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.skillList li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.skillList li::before {
+  content: "";
+  flex: 0 0 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6c8068;
 }
 
 .projectsSection {
   margin-top: 64px;
-}
-.projectEyebrow {
-  color: #9fc0ab;
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.1em;
-}
-.projectsSection > .projectEyebrow {
-  margin-bottom: 8px;
 }
 .projectGrid {
   display: grid;
@@ -367,12 +372,7 @@ button {
 .projectIndex {
   padding: clamp(24px, 5vw, 52px);
 }
-.projectIndex .projectEyebrow,
-.projectCard .projectEyebrow {
-  color: #59694f;
-}
 .projectIndex h1 {
-  margin-top: 10px;
   font:
     400 clamp(48px, 7vw, 82px)/1.05 "Libre Caslon",
     Georgia,
@@ -393,18 +393,20 @@ button {
 }
 .projectCardHead {
   position: relative;
-  min-height: 76px;
+  display: flex;
+  align-items: center;
+  min-height: 49px;
   padding-right: 56px;
 }
-.projectCardHead :is(h2, h3) {
-  margin: 8px 0 0;
+.projectCardHead h3 {
+  margin: 0;
   font:
     400 clamp(24px, 3vw, 31px)/1.22 "Special Elite",
     monospace;
 }
 .projectDisk {
   position: absolute;
-  top: -5px;
+  top: 1px;
   right: 0;
   width: 46px;
   height: auto;
@@ -431,7 +433,7 @@ button {
   display: block;
   cursor: zoom-in;
 }
-.previewImage img {
+.projectPreview img {
   width: 100%;
   height: auto;
   background: #26372e;
@@ -462,25 +464,24 @@ button {
   margin-top: 18px;
   line-height: 1.7;
 }
-.projectStack,
+.projectStack {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
 .projectLinks {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.projectStack {
-  margin: 14px 0 0;
-}
-.projectStack li {
-  padding: 3px 8px;
-  border: 1px solid #cbd1c3;
-  background: #e8ebdf;
-  font-size: 12px;
-  line-height: 1.5;
-}
-.projectLinks {
   margin-top: auto;
   padding-top: 20px;
+}
+.projectCardDestination::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
 }
 .projectLink {
   display: inline-flex;
@@ -524,6 +525,57 @@ button {
   box-shadow: 3px 4px 0 #171d16;
 }
 
+.caseStudyPreview {
+  max-width: 830px;
+  margin: 28px auto 0;
+}
+.caseStudyBody {
+  max-width: 69ch;
+  margin: 36px auto 0;
+}
+.caseStudyBody section + section {
+  margin-top: 30px;
+}
+.caseStudyBody h2 {
+  margin-bottom: 10px;
+  font-family: "Libre Caslon", Georgia, serif;
+  font-size: clamp(29px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.caseStudySteps {
+  margin: 18px 0 0;
+  padding-left: 1.6em;
+}
+.caseStudySteps li + li {
+  margin-top: 18px;
+}
+.caseStudySteps h3,
+.entryHeading {
+  margin: 0 0 4px;
+  font-family: "Special Elite", monospace;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.caseStudyBody pre {
+  margin: 14px 0 0;
+  padding: clamp(12px, 3vw, 24px);
+  background: #25372e;
+  color: #f6f4e8;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.caseStudyNote {
+  padding: 15px clamp(12px, 3vw, 24px);
+  border-left: 4px solid #8f9e83;
+  background: #e4e8da;
+}
+.caseStudyNote h2 {
+  font-size: 26px;
+}
+
 .experienceSection,
 .educationSection {
   padding: 38px 44px 46px;
@@ -562,6 +614,10 @@ button {
   margin-top: 10px;
   color: var(--muted);
   font-size: 15px;
+}
+.entryList {
+  list-style: disc;
+  padding-left: 1.5em;
 }
 
 .lightbox {
@@ -705,10 +761,8 @@ html:has(.lightbox[open]) {
     padding: 28px 28px 36px;
   }
   .skills {
-    gap: 22px;
-  }
-  .skill {
-    flex: 1 1 130px;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .projectsSection {
     margin-top: 48px;
@@ -720,9 +774,6 @@ html:has(.lightbox[open]) {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin-top: 22px;
-  }
-  .projectCardHead {
-    min-height: 61px;
   }
   .projectIndexNav {
     justify-content: space-between;
@@ -778,9 +829,6 @@ html:has(.lightbox[open]) {
   }
   .skillsSection {
     padding: 26px 24px 34px;
-  }
-  .skill {
-    flex-basis: 110px;
   }
   .projectIndexNav .navLink {
     padding-inline: 10px;
