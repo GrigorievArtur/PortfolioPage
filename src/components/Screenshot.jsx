@@ -55,7 +55,7 @@ export default function Screenshot({ id, src, alt, caption, title }) {
           />
           <span aria-hidden="true">Enlarge</span>
         </a>
-        <figcaption>{caption}</figcaption>
+        {caption && <figcaption>{caption}</figcaption>}
       </figure>
       <dialog
         className="lightbox"
@@ -67,7 +67,7 @@ export default function Screenshot({ id, src, alt, caption, title }) {
         <div className="lightboxSurface">
           <div className="lightboxBar">
             <h2 className="lightboxTitle" id={captionId}>
-              {caption}
+              {caption || title}
             </h2>
             <div className="lightboxActions">
               <a

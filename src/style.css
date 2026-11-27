@@ -16,8 +16,17 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("../assets/fonts/marker.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
   --ink: #28362f;
+  --tape: url("../assets/textures/tape.webp");
+  --tapeRed: url("../assets/textures/tapeRed.webp");
+  --tapeWrinkled: url("../assets/textures/tapeWrinkled.webp");
   --paper: #efefea;
   --muted: #565d54;
   --desk: #30352f;
@@ -215,8 +224,8 @@ button {
   bottom: -12px;
   width: 196px;
   padding: 12px 13px 10px;
-  border: 1px solid #c4cbbb;
-  background: #edf0e5 var(--paperTexture);
+  border: 1px solid #c6b994;
+  background: #f0e6cd url("../assets/textures/stickerPaper.webp") center / cover;
   box-shadow: 3px 5px 9px #17221933;
   transform: rotate(-4deg);
 }
@@ -282,7 +291,6 @@ button {
 }
 .profilePortrait::before,
 .languagePanel::before,
-.skillsSection .sectionTitle::before,
 .projectPreview::before {
   content: "";
   position: absolute;
@@ -291,20 +299,9 @@ button {
   height: 26px;
   left: calc(50% - 42px);
   top: -12px;
-  background: #d0cba68c var(--paperTexture);
-  box-shadow: 0 1px 2px #151b1520;
+  background: var(--tape) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px #382d203b);
   transform: rotate(-5deg);
-  clip-path: polygon(
-    2% 0,
-    100% 5%,
-    98% 22%,
-    100% 48%,
-    98% 70%,
-    100% 100%,
-    0 96%,
-    2% 72%,
-    0 40%
-  );
   pointer-events: none;
 }
 .languagePanel::before {
@@ -445,21 +442,13 @@ button {
   position: absolute;
   top: -17px;
   left: clamp(18px, 4vw, 40px);
-  padding: 4px 12px 5px;
-  border: 1px solid #c4cbbb;
-  background: #edf0e5 var(--paperTexture);
-  box-shadow: 2px 3px 5px #17221933;
+  padding: 7px 15px 8px;
+  background: var(--tape) center / 100% 100% no-repeat;
+  filter: drop-shadow(1px 2px 2px #382d2040);
   transform: rotate(-4deg);
   font-size: 22px;
   letter-spacing: 0;
   line-height: 1.1;
-}
-.skillsSection .sectionTitle::before {
-  width: 34px;
-  height: 12px;
-  top: -7px;
-  left: calc(50% - 17px);
-  transform: rotate(8deg);
 }
 .skills {
   display: grid;
@@ -733,13 +722,194 @@ button {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.caseStudyNote {
-  padding: 15px clamp(12px, 3vw, 24px);
-  border-left: 4px solid #8f9e83;
-  background: #e4e8da;
+.caseStudyTag {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  right: clamp(12px, 3vw, 28px);
+  width: max-content;
+  padding: 7px 14px 6px;
+  background: var(--tapeRed) center / 100% 100% no-repeat;
+  color: #4a231e;
+  filter: drop-shadow(1px 2px 2px #47261d55);
+  transform: rotate(5deg);
+  font:
+    400 13px/1.2 "Special Elite",
+    monospace;
 }
-.caseStudyNote h2 {
-  font-size: 26px;
+.optixCaseBody {
+  max-width: 880px;
+}
+.optixCaseBody section + section {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.optixStep {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 40px);
+}
+.optixStep h2 {
+  text-wrap: balance;
+}
+.optixPlate {
+  min-width: 0;
+  padding: 7px;
+  background: #f8f5e9;
+  box-shadow: 0 1px 4px #28362f25;
+}
+.optixPortraitPlate {
+  width: min(100%, 390px);
+  justify-self: start;
+}
+.optixPlate img {
+  width: 100%;
+  height: auto;
+}
+.optixPlate figcaption {
+  padding: 6px 3px 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.optixCompareLabels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.optixClusterStrip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+.optixClusterStrip span {
+  display: block;
+  height: 13px;
+}
+.optixColors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr));
+  gap: 14px 10px;
+  margin: 16px 0 10px;
+}
+.optixColors li {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.optixSwatch {
+  display: block;
+  height: 42px;
+  margin-bottom: 5px;
+  border: 1px solid #28362f38;
+}
+.optixColors code {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.optixReferences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.optixReferences > div {
+  margin-right: 12px;
+  font-size: 12px;
+}
+.optixReferences p {
+  margin-bottom: 3px;
+}
+.optixColorChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.optixColorChip > span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #28362f38;
+}
+.optixFormula {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  margin: 20px 0 0;
+  padding: 16px clamp(18px, 4vw, 37px) 20px;
+  background: var(--tapeWrinkled) center / 100% 100% no-repeat;
+  color: #33291c;
+  filter: drop-shadow(1px 2px 2px #382d2040);
+  transform: rotate(-1.3deg);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.optixFormula > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+.optixFormula dt {
+  color: #251f17;
+  font:
+    400 14px/1.4 "Permanent Marker",
+    "Special Elite",
+    monospace;
+}
+.optixFormula dd {
+  margin: 0;
+}
+.optixNotation {
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+}
+.optixNotation sub,
+.optixFormula sup {
+  font-size: 0.8em;
+  line-height: 0;
+}
+.caseStudyHighlight {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+}
+.caseStudyHighlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.27em -0.18em -0.05em;
+  background: #efc654a6;
+  clip-path: polygon(1% 10%, 98% 0, 100% 40%, 98% 95%, 0 100%);
+  transform: rotate(-2deg);
+}
+.optixResult h3 {
+  margin: 24px 0 4px;
+  font:
+    400 18px/1.4 "Special Elite",
+    monospace;
+}
+.optixFigureNote {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .optixStep {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
 }
 
 .experienceSection,
@@ -780,6 +950,11 @@ button {
   margin-top: 10px;
   color: var(--muted);
   font-size: 15px;
+}
+.entryDescription a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .entryList {
   list-style: disc;

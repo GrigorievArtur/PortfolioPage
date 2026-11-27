@@ -28,6 +28,7 @@ export default function Sime() {
         aria-labelledby="simeCaseTitle"
       >
         <header>
+          <p className="caseStudyTag">Closed source</p>
           <h1 id="simeCaseTitle">Sime Pipeline</h1>
           <p className="projectIndexIntro">
             Turning scanned attendance and assessment tables into data that
@@ -41,7 +42,6 @@ export default function Sime() {
             title="Sime Pipeline"
             src={simePreview}
             alt="Sime Pipeline displays the extracted table beside a grid over a synthetic attendance sheet"
-            caption="Local app after processing and reviewing a synthetic attendance sheet. No real student data is shown."
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function Sime() {
             </pre>
           </section>
 
-          <section className="caseStudyNote">
+          <section>
             <h2>Project availability</h2>
             <p>
               Sime Pipeline is closed-source software from my previous job. The

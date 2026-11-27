@@ -7,6 +7,7 @@ export default function SimeProject() {
       id="sime"
       title="Sime Pipeline"
       blue
+      closedSource
       articleHref="sime.html"
       image={simePreview}
       alt="Sime Pipeline shows a synthetic attendance PDF and its extracted table side by side"

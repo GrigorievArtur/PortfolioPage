@@ -17,8 +17,17 @@ export default function Background() {
           <p className="entryDescription">
             Managed and maintained the education management system and
             electronic gradebook at the kindergarten in Dubăsarii Vechi. I also
-            built Sime Pipeline to reduce manual transcription from scanned
-            forms.
+            built <a href="sime.html">Sime Pipeline</a> to reduce manual
+            transcription from scanned forms.
+          </p>
+        </div>
+        <div className="entry">
+          <p className="entryDate">2024</p>
+          <p className="entryTitle">Freelance project for Optix</p>
+          <p className="entryDescription">
+            Built the <a href="optix.html">Optix Eyewear Palette Matcher</a>, a
+            closed-source tool that suggests glasses frame colors from face and
+            hair samples in a portrait. I designed it to run on AWS Lambda.
           </p>
         </div>
       </section>

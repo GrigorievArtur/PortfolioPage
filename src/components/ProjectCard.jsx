@@ -7,6 +7,7 @@ export default function ProjectCard({
   id,
   title,
   blue,
+  closedSource,
   articleHref,
   image,
   alt,
@@ -32,6 +33,7 @@ export default function ProjectCard({
           loading="lazy"
         />
       </header>
+      {closedSource && <p className="caseStudyTag">Closed source</p>}
       {articleHref ? (
         <figure className="projectPreview">
           <img

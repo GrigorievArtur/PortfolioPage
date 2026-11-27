@@ -1,6 +1,7 @@
 import BackendProjects from "./BackendProjects";
 import CoffeeProject from "./CoffeeProject";
 import Games from "./Games";
+import OptixProject from "./OptixProject";
 import SimeProject from "./SimeProject";
 
 export default function Projects() {
@@ -60,6 +61,7 @@ export default function Projects() {
         </h2>
         <div className="projectGrid">
           <SimeProject />
+          <OptixProject />
         </div>
       </section>
 
