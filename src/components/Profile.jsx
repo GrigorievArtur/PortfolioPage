@@ -1,4 +1,5 @@
 import portrait from "../../assets/photos/artur.webp";
+import EmailContact from "./EmailContact";
 import Icon from "./Icon";
 import Languages from "./Languages";
 
@@ -29,14 +30,7 @@ export default function Profile() {
         digital art tools to prototype visuals.
       </p>
       <div className="contacts">
-        <a
-          className="contact contactPrimary"
-          href="mailto:GrigorievArtur@proton.me"
-        >
-          <Icon className="contactIcon" name="email" />
-          Email
-          <Icon className="contactExternal" name="external" />
-        </a>
+        <EmailContact />
         <a
           className="contact"
           href="https://github.com/GrigorievArtur"

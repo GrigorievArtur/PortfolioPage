@@ -347,6 +347,84 @@ button {
   height: 12px;
   margin-left: 6px;
 }
+.emailContact {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+}
+.emailButton {
+  border: 0;
+}
+.emailPopover {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 0;
+  width: 238px;
+  padding: 10px 12px;
+  border: 1px solid #b6c0ad;
+  background: #edf0e5 var(--paperTexture);
+  box-shadow: 2px 4px 10px #17221936;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    visibility 150ms;
+}
+.emailButton[aria-expanded="true"] + .emailPopover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.emailPopover::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 22px;
+  width: 8px;
+  height: 8px;
+  border: solid #b6c0ad;
+  border-width: 0 1px 1px 0;
+  background: #edf0e5 var(--paperTexture);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.emailAddress {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.emailAddress:focus-visible {
+  outline-offset: 2px;
+}
+.emailPopoverActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  color: #344d3e;
+  font-size: 11px;
+}
+.emailPopoverActions a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.emailAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .section {
   margin-top: 56px;
