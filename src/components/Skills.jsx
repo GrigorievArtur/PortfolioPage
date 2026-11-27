@@ -1,6 +1,6 @@
 function SkillGroup({ title, skills }) {
   return (
-    <div>
+    <div className="skillGroup">
       <h3>{title}</h3>
       <ul className="skillList" role="list">
         {skills.map((skill) => (
@@ -24,20 +24,15 @@ export default function Skills() {
       <div className="skills">
         <SkillGroup
           title="AI and automation"
-          skills={["Python", "Model training", "MCP", "AI agents", "ComfyUI"]}
+          skills={["Python", "Model training", "AI agents", "MCP", "ComfyUI"]}
         />
         <SkillGroup
-          title="Software and databases"
-          skills={[
-            "Java",
-            "Spring Boot",
-            "C#",
-            ".NET",
-            "React",
-            "MySQL",
-            "PostgreSQL",
-            "MongoDB",
-          ]}
+          title="Web development"
+          skills={["Java", "Spring Boot", "C#", ".NET", "React"]}
+        />
+        <SkillGroup
+          title="Databases"
+          skills={["MySQL", "PostgreSQL", "MongoDB"]}
         />
         <SkillGroup
           title="Games and art"

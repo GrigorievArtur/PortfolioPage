@@ -189,12 +189,7 @@ button {
   clip-path: var(--tornEdge);
 }
 .profile {
-  padding: 58px 56px 64px;
-}
-.profileId {
-  position: relative;
-  padding-right: 210px;
-  min-height: 132px;
+  padding: 44px 224px 44px 56px;
 }
 .profileName {
   font-family: "Libre Caslon", Georgia, serif;
@@ -210,15 +205,71 @@ button {
   color: #536148;
 }
 .profileBio {
-  max-width: calc(100% - 210px);
-  margin-top: 28px;
-  line-height: 1.9;
+  max-width: 68ch;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+.languagePanel {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  width: 196px;
+  padding: 12px 13px 10px;
+  border: 1px solid #c4cbbb;
+  background: #edf0e5 var(--paperTexture);
+  box-shadow: 3px 5px 9px #17221933;
+  transform: rotate(-4deg);
+}
+.languagePanel h2 {
+  margin: 0 0 4px;
+  font:
+    400 16px/1.3 "Special Elite",
+    monospace;
+}
+.languageRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.languageRow + .languageRow {
+  border-top: 1px solid #c7d0bf;
+}
+.languageName,
+.languageLevel {
+  display: block;
+}
+.languageName {
+  font-weight: 700;
+}
+.languageLevel {
+  color: var(--muted);
+  font-size: 11px;
+}
+.languageStars {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.languageStar {
+  width: 14px;
+  height: 14px;
+  fill: transparent;
+  stroke: #7e6d50;
+  stroke-width: 1.6px;
+}
+.languageStarFilled {
+  fill: #9b621d;
+  stroke: #9b621d;
 }
 .profilePortrait {
   position: absolute;
-  right: 0;
-  top: -10px;
-  width: 160px;
+  top: 17px;
+  right: 32px;
+  width: 176px;
   padding: 10px 10px 28px;
   background: #f8f8f2 var(--paperTexture);
   box-shadow: 3px 5px 9px #17221933;
@@ -226,11 +277,12 @@ button {
 }
 .profilePhoto {
   width: 100%;
-  height: 164px;
+  height: 174px;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
 }
 .profilePortrait::before,
+.languagePanel::before,
+.skillsSection .sectionTitle::before,
 .projectPreview::before {
   content: "";
   position: absolute;
@@ -255,11 +307,18 @@ button {
   );
   pointer-events: none;
 }
+.languagePanel::before {
+  width: 64px;
+  height: 19px;
+  top: -10px;
+  left: calc(50% - 32px);
+  transform: rotate(8deg);
+}
 .contacts {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 24px;
 }
 .contact {
   display: inline-flex;
@@ -301,42 +360,61 @@ button {
   letter-spacing: -1px;
 }
 .skillsSection {
-  margin-top: 28px;
-  padding: 28px 40px 34px;
-  transform: rotate(-0.5deg);
+  margin-top: 42px;
+  padding: 25px 40px 28px;
 }
 .skillsSection .sectionTitle {
-  font-size: 30px;
-  margin-bottom: 22px;
+  position: absolute;
+  top: -17px;
+  left: clamp(18px, 4vw, 40px);
+  padding: 4px 12px 5px;
+  border: 1px solid #c4cbbb;
+  background: #edf0e5 var(--paperTexture);
+  box-shadow: 2px 3px 5px #17221933;
+  transform: rotate(-4deg);
+  font-size: 22px;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.skillsSection .sectionTitle::before {
+  width: 34px;
+  height: 12px;
+  top: -7px;
+  left: calc(50% - 17px);
+  transform: rotate(8deg);
 }
 .skills {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
 }
-.skills h3 {
+.skillGroup {
+  padding-top: 10px;
+}
+.skillGroup h3 {
   margin: 0 0 9px;
   font-family: "Special Elite", monospace;
   font-size: 17px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 .skillList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 13px;
+  display: grid;
+  gap: 5px 12px;
   color: var(--muted);
   font-size: 14px;
+  line-height: 1.45;
 }
 .skillList li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
 }
 .skillList li::before {
   content: "";
   flex: 0 0 4px;
   height: 4px;
+  margin-top: 0.6em;
   border-radius: 50%;
   background: #6c8068;
 }
@@ -383,6 +461,12 @@ button {
   max-width: 59ch;
   margin-top: 16px;
   color: var(--muted);
+}
+.projectCategories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
 }
 .projectCard {
   display: flex;
@@ -550,7 +634,11 @@ button {
 .caseStudySteps li + li {
   margin-top: 18px;
 }
+.caseStudyDetails > div + div {
+  margin-top: 17px;
+}
 .caseStudySteps h3,
+.caseStudyDetails h3,
 .entryHeading {
   margin: 0 0 4px;
   font-family: "Special Elite", monospace;
@@ -681,19 +769,17 @@ html:has(.lightbox[open]) {
     padding-left: 32px;
   }
   .profile {
-    padding: 48px 40px 56px;
-  }
-  .profileId {
-    padding-right: 180px;
+    padding: 38px 207px 42px 40px;
   }
   .profilePortrait {
-    width: 140px;
+    right: 28px;
+    width: 152px;
   }
   .profilePhoto {
-    height: 146px;
+    height: 154px;
   }
-  .profileBio {
-    max-width: calc(100% - 180px);
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -711,11 +797,17 @@ html:has(.lightbox[open]) {
     font-size: 14px;
   }
   .profile {
-    padding: 38px 30px 46px;
+    padding: 30px 30px 26px;
   }
   .profileId {
-    min-height: 145px;
-    padding-right: 125px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+  }
+  .profileId > div {
+    grid-column: 1;
+    grid-row: 1;
   }
   .profileName {
     font-size: 48px;
@@ -727,13 +819,16 @@ html:has(.lightbox[open]) {
     margin-top: 12px;
   }
   .profilePortrait {
-    width: 105px;
-    right: -4px;
-    top: 4px;
+    position: relative;
+    top: auto;
+    right: 5px;
+    grid-column: 2;
+    grid-row: 1;
+    width: 116px;
     padding: 7px 7px 22px;
   }
   .profilePhoto {
-    height: 118px;
+    height: 128px;
   }
   .profilePortrait::before {
     width: 65px;
@@ -741,14 +836,18 @@ html:has(.lightbox[open]) {
     height: 22px;
   }
   .profileBio {
-    max-width: none;
-    padding-right: 0;
-    margin-top: 24px;
+    margin-top: 16px;
     font-size: 14px;
   }
+  .languagePanel {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 20px -18px -40px auto;
+  }
   .contacts {
-    gap: 12px;
-    margin-top: 24px;
+    gap: 8px;
+    margin-top: 16px;
   }
   .contact {
     font-size: 14px;
@@ -758,11 +857,7 @@ html:has(.lightbox[open]) {
     margin-left: 2px;
   }
   .skillsSection {
-    padding: 28px 28px 36px;
-  }
-  .skills {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    padding-inline: 28px;
   }
   .projectsSection {
     margin-top: 48px;
@@ -803,10 +898,7 @@ html:has(.lightbox[open]) {
     padding: 20px 20px 56px;
   }
   .profile {
-    padding: 32px 24px 40px;
-  }
-  .profileId {
-    padding-right: 105px;
+    padding: 28px 24px 26px;
   }
   .profileName {
     font-size: 42px;
@@ -815,11 +907,10 @@ html:has(.lightbox[open]) {
     font-size: 16px;
   }
   .profilePortrait {
-    width: 90px;
-    right: -2px;
+    width: clamp(84px, 100vw - 258px, 100px);
   }
   .profilePhoto {
-    height: 104px;
+    height: clamp(98px, 100vw - 244px, 114px);
   }
   .contact {
     gap: 8px;
@@ -828,7 +919,13 @@ html:has(.lightbox[open]) {
     display: none;
   }
   .skillsSection {
-    padding: 26px 24px 34px;
+    padding-inline: 24px;
+  }
+  .skills {
+    grid-template-columns: 1fr;
+  }
+  .skillList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .projectIndexNav .navLink {
     padding-inline: 10px;
@@ -840,23 +937,46 @@ html:has(.lightbox[open]) {
   }
 }
 
+@media (380px <= width <= 760px) {
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  .profileId,
+  .profileBio {
+    grid-column: 1 / -1;
+  }
+  .contacts {
+    align-content: center;
+  }
+  .contact {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .contactExternal {
+    display: none;
+  }
+  .languagePanel {
+    align-self: end;
+    width: 176px;
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 350px) {
   .page {
     padding-right: 18px;
     padding-left: 18px;
   }
-  .profileId {
-    min-height: 155px;
-    padding-right: 90px;
-  }
   .profileName {
     font-size: 37px;
   }
   .profilePortrait {
-    width: 78px;
+    width: 84px;
   }
   .profilePhoto {
-    height: 90px;
+    height: 98px;
   }
 }
 

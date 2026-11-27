@@ -1,4 +1,5 @@
-import simePreview from "../../assets/projects/sime.svg";
+import simePreview from "../../assets/projects/sime.webp";
+import Screenshot from "./Screenshot";
 
 const workflowExample = [
   "for cell in table:",
@@ -34,19 +35,15 @@ export default function Sime() {
           </p>
         </header>
 
-        <figure className="projectPreview caseStudyPreview">
-          <img
+        <div className="caseStudyPreview">
+          <Screenshot
+            id="simeCase"
+            title="Sime Pipeline"
             src={simePreview}
-            alt="A fictional attendance sheet with a grid aligned over the source. A review table highlights cell B2 and shows its magnified crop beside the prediction."
-            width="1440"
-            height="900"
-            decoding="async"
+            alt="Sime Pipeline displays the extracted table beside a grid over a synthetic attendance sheet"
+            caption="Local app after processing and reviewing a synthetic attendance sheet. No real student data is shown."
           />
-          <figcaption>
-            Interface illustration with fictional sample data. This is not a
-            production screenshot.
-          </figcaption>
-        </figure>
+        </div>
 
         <div className="caseStudyBody">
           <section>
@@ -101,6 +98,43 @@ export default function Sime() {
           </section>
 
           <section>
+            <h2>Technical details</h2>
+            <div className="caseStudyDetails">
+              <div>
+                <h3>Grid geometry and inference</h3>
+                <p>
+                  The browser renders the PDF onto a canvas. A projective
+                  transform maps an editable grid to the four corners of the
+                  table, so the grid can follow a skewed scan. The browser crops
+                  the cells and sends them to a local FastAPI endpoint with
+                  stable cell IDs.
+                </p>
+              </div>
+              <div>
+                <h3>Custom-trained EfficientNet-B0</h3>
+                <p>
+                  I labeled cell images by hand and trained an EfficientNet-B0
+                  classifier on them in PyTorch. The model takes grayscale crops
+                  resized to 255 × 255 pixels and predicts A, E, or empty. The
+                  endpoint returns the raw prediction, its confidence score, and
+                  the label for the selected review mode.
+                </p>
+              </div>
+              <div>
+                <h3>Model Context Protocol server</h3>
+                <p>
+                  Sime Pipeline has a local MCP server that communicates over
+                  standard input and output and controls a Chromium workspace
+                  through Playwright. An MCP client can select pages, align
+                  grids, request predictions, inspect source crops, apply
+                  corrections, validate the mapping against supplied
+                  expectations, and save or export the project.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section>
             <h2>From scan to CSV</h2>
             <p>
               This pseudocode shows the workflow. It is not code from the
@@ -114,8 +148,8 @@ export default function Sime() {
           <section className="caseStudyNote">
             <h2>Project availability</h2>
             <p>
-              Sime Pipeline is closed source software from my previous job. The
-              source code, trained model, labeling data, and real records are
+              Sime Pipeline is closed-source software from my previous job. The
+              source code, model weights, training data, and real records are
               not published here.
             </p>
           </section>

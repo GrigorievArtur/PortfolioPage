@@ -1,15 +1,9 @@
-import { useEffect } from "react";
 import Profile from "./Profile";
 import Skills from "./Skills";
 import FeaturedProjects from "./FeaturedProjects";
 import Background from "./Background";
 
 export default function Home() {
-  useEffect(() => {
-    const section = document.getElementById(window.location.hash.slice(1));
-    if (section) section.scrollIntoView({ behavior: "instant" });
-  }, []);
-
   return (
     <>
       <a className="skipLink" href="#projects">

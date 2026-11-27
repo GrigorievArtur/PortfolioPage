@@ -19,7 +19,7 @@ function PlayLink({ href, title }) {
 
 export default function Games() {
   return (
-    <section className="section" aria-labelledby="gamesTitle">
+    <section className="section" id="games" aria-labelledby="gamesTitle">
       <h2 className="sectionTitle" id="gamesTitle">
         Games
       </h2>

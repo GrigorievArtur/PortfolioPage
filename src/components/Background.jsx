@@ -54,12 +54,6 @@ export default function Background() {
             FIRST Tech Challenge.
           </p>
         </div>
-        <div className="entry">
-          <h3 className="entryHeading">Languages</h3>
-          <p className="entryDescription">
-            Romanian is my native language. I have advanced English and Russian.
-          </p>
-        </div>
       </section>
     </>
   );

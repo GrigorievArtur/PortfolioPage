@@ -29,14 +29,14 @@ License files are included next to the local font files.
 
 ## Profile and project photos
 
-The profile photo is from [Artur Grigoriev’s GitHub profile](https://github.com/GrigorievArtur), stored locally as WebP.
-The Good Days Coffee screenshot was captured from the local React app in the sibling `CoffeeShop-Portfolio` checkout at commit `e29a143`.
+The profile photo was provided by Artur Grigoriev and is stored locally as WebP.
+The Good Days Coffee catalog screenshot was captured from the running React app in the local `CoffeeShop-Portfolio` checkout at commit `e29a143`.
 
 The backend screenshots are excerpts of the published Java source:
 
-- Spring Boot Redis Demo: [PostService.java](https://github.com/GrigorievArtur/Springboot-Redis-DEMO/blob/0942f5299df5dabadaaa0598ea8d3fe444211888/src/main/java/com/example/minitwitter/services/PostService.java#L37-L61)
-- Ecommerce Demo: [ProductAPI.java](https://github.com/GrigorievArtur/Ecommerce-demo/blob/3bcf1d2b53f95fb77236cf7f60ebdca44a1db02d/src/main/java/com/example/ecommercedemo/api/products/ProductAPI.java#L14-L25)
-- Auth Demo: [AuthAPI.java](https://github.com/GrigorievArtur/Auth-demo/blob/5d9b1f9eab91a897f1738c97fb556012bbee835f/src/main/java/com/example/authdemo/api/AuthAPI.java#L11-L27)
+- Spring Boot Redis Demo: [PostService.java](https://github.com/GrigorievArtur/Springboot-Redis-DEMO/blob/0942f5299df5dabadaaa0598ea8d3fe444211888/src/main/java/com/example/minitwitter/services/PostService.java#L39-L63)
+- Ecommerce Demo: [ProductController.java](https://github.com/GrigorievArtur/Ecommerce-demo/blob/3bcf1d2b53f95fb77236cf7f60ebdca44a1db02d/src/main/java/com/example/ecommercedemo/controllers/products/ProductController.java#L14-L25)
+- Auth Demo: [AuthController.java](https://github.com/GrigorievArtur/Auth-demo/blob/5d9b1f9eab91a897f1738c97fb556012bbee835f/src/main/java/com/example/authdemo/controllers/AuthController.java#L14-L28)
 
 The game previews are from the authors’ public itch.io pages. See the original pages for contributor credits:
 
@@ -44,4 +44,4 @@ The game previews are from the authors’ public itch.io pages. See the original
 - [Run Vasea Run](https://drwine.itch.io/run-vasea-run)
 - [Survive Tetris](https://drwine.itch.io/survive-tetris)
 
-The Sime Pipeline preview is an original illustration with fictional sample data, not a capture of the production application.
+The Sime Pipeline screenshot was captured from the local app after processing and reviewing a synthetic attendance sheet. No real records, source code, model weights, or training data are included.

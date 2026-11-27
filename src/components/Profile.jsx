@@ -1,5 +1,6 @@
 import portrait from "../../assets/photos/artur.webp";
 import Icon from "./Icon";
+import Languages from "./Languages";
 
 export default function Profile() {
   return (
@@ -22,10 +23,10 @@ export default function Profile() {
         </div>
       </div>
       <p className="profileBio">
-        I’m a programming and software testing student in Chișinău, Moldova. I
-        build Python automation tools and web apps with React and Spring Boot. I
-        also make games in Godot, design gameplay, and use digital art tools to
-        prototype visuals.
+        I’m 18 and studying programming and software testing in Chișinău,
+        Moldova. I build Python automation tools and web apps with React and
+        Spring Boot. I also make games in Godot, design gameplay, and use
+        digital art tools to prototype visuals.
       </p>
       <div className="contacts">
         <a
@@ -57,6 +58,7 @@ export default function Profile() {
           <Icon className="contactExternal" name="external" />
         </a>
       </div>
+      <Languages />
     </header>
   );
 }
